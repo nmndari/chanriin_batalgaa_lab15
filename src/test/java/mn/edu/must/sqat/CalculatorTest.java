@@ -84,6 +84,24 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("percentOf: энгийн тохиолдол")
+    void percentOfBasic() {
+        assertEquals(25.0, calc.percentOf(1, 4), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: бутархай хувь")
+    void percentOfFraction() {
+        assertEquals(33.333_333_333, calc.percentOf(1, 3), 1e-6);
+    }
+
+    @Test
+    @DisplayName("percentOf: BVA — b == 0 үед 0 буцаана")
+    void percentOfZeroDivisorReturnsZero() {
+        assertEquals(0.0, calc.percentOf(5, 0), 0.0);
+    }
+
+    @Test
     @DisplayName("divide: BVA — 0-д хуваахад алдаа шидэнэ")
     void divideByZeroThrows() {
         IllegalArgumentException ex =
