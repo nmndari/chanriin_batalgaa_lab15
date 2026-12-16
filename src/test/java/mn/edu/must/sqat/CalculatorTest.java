@@ -1,5 +1,6 @@
 package mn.edu.must.sqat;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -67,8 +68,19 @@ class CalculatorTest {
     @Test
     @DisplayName("divide: BVA — 0-ийн хөрш хуваагч 1 ба -1")
     void divideByOneAndMinusOne() {
-        assertEquals(7, calc.divide(7, 1));
-        assertEquals(-7, calc.divide(7, -1));
+        assertAll(
+                () -> assertEquals(7, calc.divide(7, 1)),
+                () -> assertEquals(-7, calc.divide(7, -1)));
+    }
+
+    @Test
+    @DisplayName("BVA — int-ийн хязгаарын утгууд (overflow wrap хийнэ)")
+    void intBoundaryValues() {
+        assertAll(
+                () -> assertEquals(Integer.MAX_VALUE, calc.multiply(Integer.MAX_VALUE, 1)),
+                () -> assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2)),
+                () -> assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1)),
+                () -> assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1)));
     }
 
     @Test

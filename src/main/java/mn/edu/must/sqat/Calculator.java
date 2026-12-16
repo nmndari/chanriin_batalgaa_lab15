@@ -3,8 +3,8 @@ package mn.edu.must.sqat;
 /**
  * Лаб 15 — Энгийн тооны машин.
  *
- * <p>Эхлэлийн код: add, subtract бэлэн байгаа.
- * PR #1-ээр multiply, divide-ыг тесттэй нь хамт нэмнэ.</p>
+ * <p>add, subtract, multiply, divide үйлдлүүдтэй.
+ * int-ийн хязгаараас давбал Java-гийн дүрмээр wrap хийнэ.</p>
  */
 public final class Calculator {
 
